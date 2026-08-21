@@ -6,3 +6,5 @@ git config --global alias.cp-fresh '!f() { for c in "$@"; do git cherry-pick --n
 git config --global alias.cp-fresh '!f() { for c in "$@"; do git cherry-pick --no-commit "$c" || return; git show -s --format=%B "$c" | sed "1s/^[^:]*: //" | git commit --reset-author -F - || return; done; }; f'
 
 git config --global alias.cp-fresh '!f() { for c in "$@"; do git cherry-pick --no-commit "$c" || return; git show -s --format=%B "$c" | sed "1s/^[^:]*: //" | git commit -F - || return; done; }; f'
+
+git config --global alias.cp-fresh '!f() { for c in "$@"; do git cherry-pick --no-commit "$c" || return; git show -s --format=%B "$c" | sed -E "1s/\([^)]*\): /: /" | git commit -F - || return; done; }; f'
