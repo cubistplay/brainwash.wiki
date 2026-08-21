@@ -1,0 +1,1 @@
+git config --global alias.cp-fresh '!f() { git cherry-pick --no-commit "$1" && git commit --reuse-message="$1" --reset-author; }; f'
